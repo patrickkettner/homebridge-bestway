@@ -1,0 +1,99 @@
+{
+  "pluginAlias": "Bestway",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "title": "Email",
+        "type": "string",
+        "required": true,
+        "format": "email"
+      },
+      "password": {
+        "title": "Password",
+        "type": "string",
+        "required": true,
+        "format": "password"
+      },
+      "region": {
+        "title": "Region",
+        "type": "string",
+        "default": "EU",
+        "enum": [
+          "EU",
+          "US"
+        ],
+        "description": "Select your Bestway account region (EU or US)."
+      },
+      "minTempC": {
+        "title": "Minimum Temperature (°C)",
+        "type": "integer",
+        "default": 38,
+        "minimum": 37,
+        "maximum": 40,
+        "description": "Logic minimum temperature (default 20°C)."
+      },
+      "maxTempC": {
+        "title": "Maximum Temperature (°C)",
+        "type": "integer",
+        "default": 40,
+        "minimum": 39,
+        "maximum": 41,
+        "description": "Logic maximum temperature (default 40°C)."
+      },
+      "minTempF": {
+        "title": "Minimum Temperature (°F)",
+        "type": "integer",
+        "default": 100,
+        "minimum": 98,
+        "maximum": 104,
+        "description": "Logic minimum temperature (default 68°F)."
+      },
+      "maxTempF": {
+        "title": "Maximum Temperature (°F)",
+        "type": "integer",
+        "default": 104,
+        "minimum": 98,
+        "maximum": 106,
+        "description": "Logic maximum temperature (default 104°F)."
+      }
+    }
+  },
+  "layout": [
+    {
+      "type": "flex",
+      "flex-flow": "row wrap",
+      "items": [
+        "email",
+        "password"
+      ]
+    },
+    "region",
+    {
+      "key": "minTempC",
+      "condition": {
+        "functionBody": "return model.region !== 'US';"
+      }
+    },
+    {
+      "key": "maxTempC",
+      "condition": {
+        "functionBody": "return model.region !== 'US';"
+      }
+    },
+    {
+      "key": "minTempF",
+      "condition": {
+        "functionBody": "return model.region === 'US';"
+      }
+    },
+    {
+      "key": "maxTempF",
+      "condition": {
+        "functionBody": "return model.region === 'US';"
+      }
+    }
+  ]
+}
